@@ -1,0 +1,352 @@
+/* My Files UI clone - plain HTML + CSS, no framework, no JavaScript.
+   The list/grid switch is done with the checkbox :checked trick. */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --bg: #f6f7f9;
+  --card: #ffffff;
+  --text: #1b1d21;
+  --muted: #8a919c;
+  --accent: #1c7ef2;
+  --radius: 20px;
+}
+
+body {
+  font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  max-width: 960px;
+  margin: 0 auto;
+  padding-bottom: 84px; /* room for the bottom nav */
+}
+
+svg {
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* ---------- Top app bar ---------- */
+
+.app-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 20px 12px;
+}
+
+.app-bar h1 {
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: 0.2px;
+}
+
+.app-bar-actions {
+  display: flex;
+  gap: 4px;
+}
+
+.icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--text);
+  cursor: pointer;
+}
+
+.icon-btn:hover {
+  background: rgba(0, 0, 0, 0.05);
+}
+
+/* ---------- Storage summary card ---------- */
+
+.storage-card {
+  background: var(--card);
+  border-radius: var(--radius);
+  margin: 8px 16px 16px;
+  padding: 20px;
+  box-shadow: 0 1px 3px rgba(16, 24, 40, 0.06);
+}
+
+.storage-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+
+.storage-card h2 {
+  font-size: 16px;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.storage-amounts {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.storage-amounts strong {
+  color: var(--text);
+  font-size: 18px;
+}
+
+.storage-pill {
+  background: #e8f1fe;
+  color: var(--accent);
+  font-weight: 700;
+  font-size: 14px;
+  padding: 6px 12px;
+  border-radius: 999px;
+}
+
+.storage-bar {
+  height: 8px;
+  border-radius: 999px;
+  background: #eceff3;
+  overflow: hidden;
+  margin-bottom: 16px;
+}
+
+.storage-bar-fill {
+  width: 50%;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #4b9bf5, var(--accent));
+}
+
+.analyze-btn {
+  width: 100%;
+  padding: 12px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--accent);
+  background: #e8f1fe;
+  border: none;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+/* ---------- Category tiles ---------- */
+
+.categories {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  padding: 0 16px 20px;
+}
+
+.cat-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 16px 8px 14px;
+  background: var(--card);
+  border-radius: var(--radius);
+  text-decoration: none;
+  color: var(--text);
+  box-shadow: 0 1px 3px rgba(16, 24, 40, 0.06);
+}
+
+.cat-tile svg {
+  width: 30px;
+  height: 30px;
+}
+
+.cat-tile span {
+  font-size: 13px;
+  font-weight: 600;
+  text-align: center;
+}
+
+.cat-tile small {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.cat-images svg { color: #f2994a; }
+.cat-videos svg { color: #eb5757; }
+.cat-audio svg  { color: #9b51e0; }
+.cat-docs svg   { color: #2d9cdb; }
+.cat-downloads svg { color: #27ae60; }
+.cat-apks svg   { color: #6b7280; }
+
+/* ---------- File list ---------- */
+
+.files {
+  padding: 0 16px;
+}
+
+.files-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 4px 4px 10px;
+}
+
+.files-header h2 {
+  font-size: 18px;
+  font-weight: 700;
+}
+
+/* the checkbox itself never shows; the label carries both icons */
+.view-toggle-input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.view-toggle-label .icon-grid { display: none; }
+
+.view-toggle-input:checked + .view-toggle-label .icon-list { display: none; }
+.view-toggle-input:checked + .view-toggle-label .icon-grid { display: block; }
+
+.file-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.file-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 14px;
+  background: var(--card);
+  border-radius: 16px;
+}
+
+.file-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  background: #fff4e0;
+  color: #f2a93b;
+  flex-shrink: 0;
+}
+
+.file-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.file-name {
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.file-sub {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+/* grid view: same rows become cards */
+.view-toggle-input:checked ~ .file-list {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+
+.view-toggle-input:checked ~ .file-list .file-row {
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 16px;
+}
+
+/* ---------- Bottom navigation ---------- */
+
+.bottom-nav {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  justify-content: space-around;
+  background: var(--card);
+  border-top: 1px solid #eceff3;
+  padding: 8px 0 max(8px, env(safe-area-inset-bottom));
+  z-index: 10;
+}
+
+.nav-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  text-decoration: none;
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 600;
+  padding: 4px 18px;
+}
+
+.nav-item.active {
+  color: var(--accent);
+}
+
+/* ---------- Responsive: desktop ---------- */
+
+@media (min-width: 720px) {
+  body {
+    padding-bottom: 24px;
+  }
+
+  .app-bar h1 {
+    font-size: 30px;
+  }
+
+  .categories {
+    grid-template-columns: repeat(6, 1fr);
+  }
+
+  .file-list {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+  }
+
+  .view-toggle-input:checked ~ .file-list {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .bottom-nav {
+    position: static;
+    max-width: 480px;
+    margin: 24px auto 0;
+    border: 1px solid #eceff3;
+    border-radius: 999px;
+  }
+}
+
+/* narrow phones: keep the file list at one column */
+@media (max-width: 400px) {
+  .categories {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+  }
+
+  .cat-tile span {
+    font-size: 12px;
+  }
+}
